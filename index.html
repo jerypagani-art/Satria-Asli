@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Satria Pratama Portfolio</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#050505;
+      overflow-x:hidden;
+      color:white;
+    }
+
+    /* ===============================
+       LOADING SCREEN
+    =============================== */
+
+    #loader{
+      position:fixed;
+      inset:0;
+      background:black;
+      z-index:99999;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      transition:1s;
+    }
+
+    .loader-bg{
+      position:absolute;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      opacity:.4;
+      animation:zoomBg 8s infinite alternate ease-in-out;
+      filter:brightness(.7) saturate(1.2);
+    }
+
+    @keyframes zoomBg{
+      from{
+        transform:scale(1);
+      }
+      to{
+        transform:scale(1.2);
+      }
+    }
+
+    .loader-content{
+      position:relative;
+      text-align:center;
+      z-index:2;
+    }
+
+    .loader-circle{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      border:4px solid rgba(255,255,255,.1);
+      border-top:4px solid #ff5a1f;
+      animation:spin 1s linear infinite;
+      margin:auto;
+      box-shadow:
+      0 0 30px #ff5a1f,
+      0 0 60px rgba(255,90,31,.5);
+    }
+
+    @keyframes spin{
+      to{
+        transform:rotate(360deg);
+      }
+    }
+
+    .loading-text{
+      margin-top:30px;
+      font-size:20px;
+      letter-spacing:5px;
+      color:#ffb38f;
+      animation:flicker 2s infinite;
+    }
+
+    @keyframes flicker{
+      0%,100%{
+        opacity:1;
+      }
+      50%{
+        opacity:.4;
+      }
+    }
+
+    /* ===============================
+       BACKGROUND PARTICLES
+    =============================== */
+
+    .particles{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      overflow:hidden;
+    }
+
+    .particles span{
+      position:absolute;
+      width:4px;
+      height:4px;
+      background:#ff6b35;
+      border-radius:50%;
+      box-shadow:0 0 15px #ff6b35;
+      animation:particleMove linear infinite;
+    }
+
+    @keyframes particleMove{
+      from{
+        transform:translateY(100vh) scale(0);
+        opacity:0;
+      }
+      20%{
+        opacity:1;
+      }
+      to{
+        transform:translateY(-10vh) scale(1.5);
+        opacity:0;
+      }
+    }
+
+    /* ===============================
+       NAVBAR
+    =============================== */
+
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      backdrop-filter:blur(15px);
+      background:rgba(0,0,0,.3);
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      color:#fff;
+      text-shadow:0 0 20px #ff6b35;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      font-size:15px;
+      position:relative;
+      transition:.4s;
+    }
+
+    nav ul li a:hover{
+      color:#ff7a45;
+    }
+
+    nav ul li a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      width:0%;
+      height:2px;
+      background:#ff6b35;
+      transition:.4s;
+      box-shadow:0 0 15px #ff6b35;
+    }
+
+    nav ul li a:hover::after{
+      width:100%;
+    }
+
+    /* ===============================
+       HERO SECTION
+    =============================== */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 8%;
+      position:relative;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:600px;
+      height:600px;
+      background:radial-gradient(circle,#ff5a1f33,transparent 70%);
+      top:-200px;
+      right:-200px;
+      animation:pulse 5s infinite alternate;
+    }
+
+    @keyframes pulse{
+      from{
+        transform:scale(1);
+      }
+      to{
+        transform:scale(1.3);
+      }
+    }
+
+    .hero-text{
+      max-width:600px;
+      animation:fadeUp 1.5s ease;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .hero-text h1{
+      font-size:70px;
+      line-height:1.1;
+      margin-bottom:20px;
+    }
+
+    .hero-text h1 span{
+      color:#ff6b35;
+      text-shadow:
+      0 0 10px #ff6b35,
+      0 0 30px #ff6b35;
+    }
+
+    .hero-text p{
+      color:#bdbdbd;
+      line-height:1.8;
+      margin-bottom:40px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+    }
+
+    .btn{
+      padding:14px 35px;
+      border:none;
+      border-radius:40px;
+      background:#ff5a1f;
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+      transition:.4s;
+      box-shadow:0 0 25px rgba(255,90,31,.5);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.05);
+      box-shadow:0 0 40px rgba(255,90,31,.9);
+    }
+
+    .btn-outline{
+      background:transparent;
+      border:2px solid #ff5a1f;
+    }
+
+    .hero-image{
+      position:relative;
+      animation:float 5s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-25px);
+      }
+    }
+
+    .hero-image img{
+      width:420px;
+      filter:
+      drop-shadow(0 0 50px rgba(255,90,31,.8));
+    }
+
+    /* ===============================
+       SECTION
+    =============================== */
+
+    section{
+      padding:120px 8%;
+      position:relative;
+    }
+
+    .section-title{
+      font-size:50px;
+      margin-bottom:70px;
+      text-align:center;
+      color:#fff;
+      text-shadow:0 0 20px #ff6b35;
+    }
+
+    /* ===============================
+       ABOUT
+    =============================== */
+
+    .about-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:40px;
+      align-items:center;
+    }
+
+    .about-card{
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.08);
+      padding:40px;
+      border-radius:25px;
+      backdrop-filter:blur(10px);
+      transition:.4s;
+    }
+
+    .about-card:hover{
+      transform:translateY(-10px);
+      border-color:#ff6b35;
+      box-shadow:0 0 30px rgba(255,90,31,.3);
+    }
+
+    /* ===============================
+       SKILLS
+    =============================== */
+
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .skill-card{
+      background:rgba(255,255,255,.03);
+      padding:30px;
+      border-radius:25px;
+      transition:.4s;
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .skill-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 30px rgba(255,90,31,.3);
+      border-color:#ff6b35;
+    }
+
+    .skill-name{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:15px;
+    }
+
+    .skill-bar{
+      width:100%;
+      height:10px;
+      background:#1b1b1b;
+      border-radius:20px;
+      overflow:hidden;
+    }
+
+    .skill-fill{
+      height:100%;
+      border-radius:20px;
+      background:linear-gradient(90deg,#ff5a1f,#ff9a62);
+      box-shadow:0 0 20px #ff5a1f;
+      animation:fillAnimation 3s ease;
+    }
+
+    @keyframes fillAnimation{
+      from{
+        width:0;
+      }
+    }
+
+    /* ===============================
+       PROJECT
+    =============================== */
+
+    .project-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .project-card{
+      position:relative;
+      overflow:hidden;
+      border-radius:25px;
+      height:380px;
+      cursor:pointer;
+    }
+
+    .project-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:.6s;
+    }
+
+    .project-card:hover img{
+      transform:scale(1.1);
+    }
+
+    .project-overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,.9),transparent);
+      display:flex;
+      align-items:flex-end;
+      padding:30px;
+    }
+
+    .project-overlay h3{
+      font-size:28px;
+    }
+
+    /* ===============================
+       FOOTER
+    =============================== */
+
+    footer{
+      padding:40px;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:#888;
+    }
+
+    /* ===============================
+       RESPONSIVE
+    =============================== */
+
+    @media(max-width:900px){
+
+      .hero{
+        flex-direction:column;
+        justify-content:center;
+        text-align:center;
+        gap:50px;
+      }
+
+      .hero-text h1{
+        font-size:50px;
+      }
+
+      .hero-image img{
+        width:300px;
+      }
+
+      nav ul{
+        display:none;
+      }
+    }
+/* ===============================
+   SOCIAL MEDIA
+================================ */
+
+.social-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.social-card{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:25px;
+  padding:40px 30px;
+  text-align:center;
+  text-decoration:none;
+  color:white;
+  transition:.4s;
+  position:relative;
+  overflow:hidden;
+}
+
+.social-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    135deg,
+    rgba(255,90,31,.15),
+    transparent
+  );
+  opacity:0;
+  transition:.4s;
+}
+
+.social-card:hover::before{
+  opacity:1;
+}
+
+.social-card:hover{
+  transform:translateY(-10px) scale(1.03);
+  border-color:#ff6b35;
+  box-shadow:0 0 35px rgba(255,90,31,.3);
+}
+
+.social-icon{
+  font-size:50px;
+  margin-bottom:20px;
+  text-shadow:0 0 20px #ff6b35;
+}
+
+.social-card h3{
+  margin-bottom:10px;
+  font-size:25px;
+}
+
+.social-card p{
+  color:#aaa;
+}
+
+/* ===============================
+   CALCULATOR
+================================ */
+
+.calculator-container{
+  max-width:400px;
+  margin:auto;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  padding:30px;
+  border-radius:30px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 40px rgba(255,90,31,.15);
+}
+
+#display{
+  width:100%;
+  height:80px;
+  border:none;
+  outline:none;
+  border-radius:20px;
+  padding:20px;
+  font-size:32px;
+  margin-bottom:25px;
+  background:#111;
+  color:white;
+  text-align:right;
+  box-shadow:
+  inset 0 0 15px rgba(255,90,31,.2);
+}
+
+.calculator-buttons{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.calculator-buttons button{
+  height:70px;
+  border:none;
+  border-radius:20px;
+  font-size:22px;
+  cursor:pointer;
+  background:#161616;
+  color:white;
+  transition:.3s;
+  box-shadow:0 0 10px rgba(255,90,31,.1);
+}
+
+.calculator-buttons button:hover{
+  transform:scale(1.05);
+  background:#ff5a1f;
+  box-shadow:0 0 25px rgba(255,90,31,.6);
+}
+
+.zero{
+  grid-column:span 2;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ==========================
+       LOADER
+  =========================== -->
+
+  <div id="loader">
+
+    <!-- GANTI GAMBAR INI DENGAN GAMBAR KAMU -->
+    <img src="image(26).png" class="loader-bg">
+
+    <div class="loader-content">
+      <div class="loader-circle"></div>
+      <div class="loading-text">ENTERING THE CASTLE</div>
+    </div>
+  </div>
+
+  <!-- ==========================
+       PARTICLES
+  =========================== -->
+
+  <div class="particles" id="particles"></div>
+
+  <!-- ==========================
+       NAVBAR
+  =========================== -->
+
+  <nav>
+    <div class="logo">Satria Pratama</div>
+
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#project">Project</a></li>
+      <li><a href="#social">Social</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==========================
+       HERO
+  =========================== -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+      <h1>
+        Welcome To <br>
+        <span>My Portofolio</span>
+      </h1>
+
+      <p>
+        Jangan fokus pada beratnya rintangan, fokuslah pada seberapa kuat
+        kamu akan terbentuk setelah berhasil melewatinya
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn">Explore</button>
+        <button class="btn btn-outline">Contact</button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="pp1.png">
+    </div>
+
+  </section>
+
+  <!-- ==========================
+       ABOUT
+  =========================== -->
+
+  <section id="about">
+
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-container">
+
+      <div class="about-card">
+        <h3>Frontend Developer</h3>
+        <br>
+        <p>
+          Membuat website aesthetic anime style dengan animasi smooth,
+          cinematic UI, modern effect, dan masih pemula.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <h3>Content Creator</h3>
+        <br>
+        <p>
+          Fokus membuat konten gaming, cinematic edit,
+          dan visual editing yang menarik dan menghibur.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==========================
+       SKILLS
+  =========================== -->
+
+  <section id="skills">
+
+    <h2 class="section-title">My Skills</h2>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+
+        <div class="skill-name">
+          <span>HTML</span>
+          <span>20%</span>
+        </div>
+
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:20%"></div>
+        </div>
+
+      </div>
+
+      <div class="skill-card">
+
+        <div class="skill-name">
+          <span>CSS</span>
+          <span>10%</span>
+        </div>
+
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:10%"></div>
+        </div>
+
+      </div>
+
+      <div class="skill-card">
+
+        <div class="skill-name">
+          <span>JavaScript</span>
+          <span>10%</span>
+        </div>
+
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:10%"></div>
+        </div>
+
+      </div>
+        <div class="skill-card">
+
+    <div class="skill-name">
+      <span>Video Editing</span>
+      <span>50%</span>
+    </div>
+
+    <div class="skill-bar">
+      <div class="skill-fill" style="width:50%"></div>
+    </div>
+
+  </div>
+
+    <div class="skill-card">
+
+    <div class="skill-name">
+      <span>Python</span>
+      <span>30%</span>
+    </div>
+
+    <div class="skill-bar">
+      <div class="skill-fill" style="width:30%"></div>
+    </div>
+
+  </div>
+
+      <div class="skill-card">
+
+    <div class="skill-name">
+      <span>Gaming</span>
+      <span>90%</span>
+    </div>
+
+    <div class="skill-bar">
+      <div class="skill-fill" style="width:90%"></div>
+    </div>
+
+  </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==========================
+     CALCULATOR
+========================== -->
+
+<section id="calculator">
+
+  <h2 class="section-title">Calculator</h2>
+
+  <div class="calculator-container">
+
+    <input type="text" id="display" placeholder="0" readonly>
+
+    <div class="calculator-buttons">
+
+      <button onclick="clearDisplay()">C</button>
+      <button onclick="deleteLast()">⌫</button>
+      <button onclick="appendValue('%')">%</button>
+      <button onclick="appendValue('/')">÷</button>
+
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button onclick="appendValue('*')">×</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button onclick="appendValue('-')">−</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button onclick="appendValue('+')">+</button>
+
+      <button onclick="appendValue('0')" class="zero">0</button>
+      <button onclick="appendValue('.')">.</button>
+      <button onclick="calculate()">=</button>
+
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- ==========================
+       PROJECT
+  =========================== -->
+
+  <section id="project">
+
+    <h2 class="section-title">Projects</h2>
+
+    <div class="project-grid">
+
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4">
+        <div class="project-overlay">
+          <h3>Anime Portfolio</h3>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+        <div class="project-overlay">
+          <h3>Cinematic UI</h3>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935">
+        <div class="project-overlay">
+          <h3>Modern Web</h3>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==========================
+     SOCIAL MEDIA
+========================== -->
+
+<section id="social">
+
+  <h2 class="section-title">My Platforms</h2>
+
+  <div class="social-container">
+
+    <!-- TIKTOK -->
+    <a href="https://www.tiktok.com/@bibaaboku" target="_blank" class="social-card">
+
+      <div class="social-icon">🎵</div>
+
+      <h3>TikTok</h3>
+
+      <p>Bibaaboku</p>
+
+    </a>
+
+    <!-- INSTAGRAM -->
+    <a href="https://www.instagram.com/liiaann_ex/?hl=en" target="_blank" class="social-card">
+
+      <div class="social-icon">📸</div>
+
+      <h3>Instagram</h3>
+
+      <p>Liiaann</p>
+
+    </a>
+
+    <!-- YOUTUBE -->
+    <a href="https://youtube.com/" target="_blank" class="social-card">
+
+      <div class="social-icon">▶</div>
+
+      <h3>YouTube</h3>
+
+      <p>Your Channel</p>
+
+    </a>
+
+    <!-- GITHUB -->
+    <a href="https://github.com/" target="_blank" class="social-card">
+
+      <div class="social-icon">💻</div>
+
+      <h3>Github</h3>
+
+      <p>Your Github</p>
+
+    </a>
+
+  </div>
+
+
+  </section>
+
+  <!-- ==========================
+       FOOTER
+  =========================== -->
+
+  <footer>
+    © 2026 Satria Pratama Portfolio | Infinity Castle Theme
+  </footer>
+
+  <!-- ==========================
+       JAVASCRIPT
+  =========================== -->
+
+  <script>
+
+    // ==========================
+    // LOADER
+    // ==========================
+
+    window.addEventListener("load", ()=>{
+
+      setTimeout(()=>{
+        document.getElementById("loader").style.opacity = "0";
+        document.getElementById("loader").style.visibility = "hidden";
+      },1000)
+
+    })
+
+    // ==========================
+    // PARTICLES
+    // ==========================
+
+    const particles = document.getElementById("particles")
+
+    for(let i=0;i<80;i++){
+
+      const span = document.createElement("span")
+
+      span.style.left = Math.random()*100 + "vw"
+
+      span.style.animationDuration =
+      5 + Math.random()*10 + "s"
+
+      span.style.animationDelay =
+      Math.random()*5 + "s"
+
+      span.style.opacity = Math.random()
+
+      particles.appendChild(span)
+
+    }
+
+    // ==========================
+    // SCROLL ANIMATION
+    // ==========================
+
+    const observer = new IntersectionObserver((entries)=>{
+
+      entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+          entry.target.style.opacity = 1
+          entry.target.style.transform = "translateY(0)"
+        }
+
+      })
+
+    })
+
+    document.querySelectorAll("section").forEach(section=>{
+
+      section.style.opacity = 0
+      section.style.transform = "translateY(80px)"
+      section.style.transition = "1s"
+
+      observer.observe(section)
+
+    })
+
+// ==========================
+// CALCULATOR
+// ==========================
+
+const display = document.getElementById("display")
+
+function appendValue(value){
+  display.value += value
+}
+
+function clearDisplay(){
+  display.value = ""
+}
+
+function deleteLast(){
+  display.value = display.value.slice(0,-1)
+}
+
+function calculate(){
+
+  try{
+    display.value = eval(display.value)
+  }
+
+  catch{
+    display.value = "ERROR"
+  }
+
+}
+
+  </script>
+
+</body>
+</html>
